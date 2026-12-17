@@ -6,4 +6,4 @@ This static site runs with no build step. Open index.html or serve this folder w
 
 ## Hosting
 
-Cloudflare serves the HTTPS preview at dukes.safenestt.com with the hostname-specific route in deploy/cloudflare-worker.js. The worker reads the three public site files from this repository's main branch. HTML, CSS, and image updates can be published by pushing to main. Changes to the worker itself need a separate deploy. The site sends noindex headers and links to the shop's official website.
+Cloudflare serves the HTTPS preview at dukes.safenestt.com from the hostname-specific Worker in deploy/cloudflare-worker.js. The deployed Worker includes a snapshot of the homepage, stylesheet, and image. For site updates, replace the Worker’s opening html and css string values with JSON-encoded site files, replace img with the base64-encoded WebP, and redeploy the Worker. The preview sends noindex headers and links to the shop’s official website.
